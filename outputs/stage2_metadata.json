@@ -1,0 +1,6 @@
+{
+  "stage1_locked_commit": "27ab67f",
+  "stage": "test_evaluation",
+  "annotation_warning": "GT/SEG FULL FRAME Dice intentionally NA unless full coverage verified",
+  "ST_not_GT": "ST and GT not conflated"
+}

@@ -61,8 +61,22 @@ Tablodaki değerler **doğrulama dengeli doğruluğudur**. Çekirdek düzeyinde 
 
 Kodlar Google Colab veya uygun bir Python/Jupyter ortamında çalıştırılabilir. Yerel Jupyter kurulumu zorunlu değildir. Gerekli paketler `requirements.txt` içinde yer alır. Eğitim arşivinin yukarıdaki resmî bağlantıdan indirilmesi gerekir. Orijinal TIFF görüntüleri, referans maskeleri ve U-Net model ağırlıkları GitHub deposuna konulmaz.
 
-İşlem sırası: U-Net eğitimi ve maskelerin kaydedilmesi → `main.ipynb` ile A/B özelliklerinin ve test tahminlerinin üretilmesi → tahminlerin ilk Git commit'inde saklanması → `Test_Degerlendirme_264309500.ipynb` ile bağımsız testin ölçülmesi → test metriklerinin sonraki commit'te kaydedilmesi. Mevcut arşiv **ilk aşama kayıtlarını** içerir; test ölçütleri bu aşamada hesaplanmamıştır.
+İşlem sırası: U-Net eğitimi ve maskelerin kaydedilmesi → `main.ipynb` ile A/B özelliklerinin ve test tahminlerinin üretilmesi → tahminlerin ilk Git commit'inde saklanması → `Test_Degerlendirme_264309500.ipynb` ile bağımsız testin ölçülmesi → test metriklerinin sonraki commit'te kaydedilmesi. Bağımsız test değerlendirmesi 27ab67f kodlu kilitli tahmin commit’i oluşturulduktan sonra yapılmıştır. Test ölçütleri sonraki commit ile paylaşılmıştır.
 
 `outputs/lock_manifest.json` dosyası ilk aşamada sabitlenen dosyaların SHA256 özetlerini içerir. Test sonuçları görüldükten sonra yöntem veya parametre değiştirilmemelidir.
 
 Veri ve modele ait hassas boyutlu dosyalar ayrı tutulmuştur: `best_model.pth` ve orijinal maskeler dersin özel teslim ortamında paylaşılır. GitHub'a aktarılan notebook'larda ham görüntü çıktıları bulunmaz.
+
+## Bağımsız testten elde edilen sonuçlar
+
+| Ölçüt | Klasik A | U-Net B |
+|---|---:|---:|
+| Test Dice (ST maskeleri, 34 kare) | 0,7652 | 0,9585 |
+| Hücre sayımı MAE (TRA, hücre/kare) | 9,53 | 2,12 |
+| D07 dengeli doğruluk (çekirdek) | 0,7835 | 0,6258 |
+| D15 dengeli doğruluk (çekirdek) | 0,7890 | 0,6287 |
+| D16 dengeli doğruluk (kare) | 1,0000 | 1,0000 |
+
+U-Net, ST referans maskelerine göre segmentasyonda ve TRA referansıyla sayımda daha düşük hata verdi. Çekirdek düzeyinde sekans sınıflandırması ise klasik maskelerden çıkarılan özniteliklerde daha başarılıdır. Kare düzeyindeki sonuçlar iki sekansla ve zamansal olarak ilişkili görüntülerle sınırlıdır. Ham veriler, uzman maskeleri ve `best_model.pth` GitHub'a eklenmez.
+
+Test çıktıları: `outputs/metrics.csv`, `outputs/segmentation.csv`, `outputs/segmentation_summary.csv`, `outputs/controls_preprocessing_metrics.csv`, `outputs/controls_gt_matches.csv`, `outputs/controls_boundary_error.csv`, `outputs/trace_overlap.csv`.
